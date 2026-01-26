@@ -35,7 +35,7 @@ module divmmc_mcleod (
   // Spectrum ROM shadowing
   input wire inrom48k,
   output wire [7:0] dout,
-  output wire [7:0] oe,
+  output wire oe,
   output reg zxromcs,   // 1 to disable ZX ROM.
   // DivMMC onboard memory control
   output reg eeprom_cs,
@@ -230,7 +230,7 @@ module sd_card_control (
    DIVSPI  = 8'hEB;   // Puertos del DIVMMC
 
   reg [1:0] sdpincs = 2'b11;
-  assign sd_cs0_n = sdpincs[1];
+  assign sd_cs0_n = sdpincs[0];
   //assign sd_cs1_n = sdpincs[1];
   
   // Control del pin CS de la SD
@@ -342,14 +342,17 @@ module spi (
 	  end
   end
  
+  //assign dout = (recibir_dato)? data_to_cpu : 8'bZZ;
+  //assign oe = recibir_dato;
   always @* begin
     dout = data_to_cpu;
-    if (recibir_dato) begin
+    oe = recibir_dato;
+    /*if (recibir_dato) begin
       oe = 1'b1;
     end
     else begin
       oe = 1'b0;
-    end
+    end*/
   end
 endmodule
 

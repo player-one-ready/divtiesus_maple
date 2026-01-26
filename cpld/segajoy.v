@@ -40,7 +40,7 @@ always @(posedge clk115200 or negedge rst_n) begin
         joy_b <= 0;
         joy_c <= 0;
         joy_start <= 0;
-        d_shift <= 8'b0;
+        d_shift <= 7'b0;
         cp <= 0;
         pl <= 0;
         cnt <= 0;
@@ -95,8 +95,8 @@ always @(posedge clk115200 or negedge rst_n) begin
                         else begin
                             // This is not a Sega gamepad, assume there is
                             // only two buttons
-                            joy_a = joy_b;
-                            joy_b = joy_c;
+                            joy_a <= joy_b;
+                            joy_b <= joy_c;
                         end
                     end
                     sel <= cnt[3];
@@ -108,31 +108,18 @@ always @(posedge clk115200 or negedge rst_n) begin
     end
 end
 
-wire port_rd = iorq_n == 1'b0 && rd_n == 1'b0;
+wire port_rd = iorq_n == 1'b0 && rd_n == 1'b0 && a == 8'h1F;
 always @* begin
-    if (!rst_n) begin
-        dout <= 8'b0;
-        oe <= 0;
-    end
-    else begin
-            if (a == 8'h1F && port_rd) begin
-                    // Kempston:
-                    // 5 - F2
-                    // 4 - F1
-                    // 3 - Up
-                    // 2 - Down
-                    // 1 - Left
-                    // 0 - Right
-                    oe <= 1;
-                    if (joy_a_as_up) begin
-                        dout <= { 1'b0, 1'b0, joy_c, joy_b | joy_start, joy_a, joy_down, joy_left, joy_right };
-                    end
-                    else begin
-                        dout <= { 1'b0, joy_c, joy_b, joy_a | joy_start, joy_up, joy_down, joy_left, joy_right };
-                    end
-                end
-            else
-                oe <= 0;
+    oe = port_rd;
+    dout = 8'b0;
+
+    if (port_rd) begin
+	// Kempston:
+	// 5-F2 4-F1 3-Up 2-Down 1-Left 0-Right
+        if (joy_a_as_up)
+	    dout = { 1'b0, 1'b0, joy_c, joy_b | joy_start, joy_a, joy_down, joy_left, joy_right };
+	else
+	    dout = { 1'b0, joy_c, joy_b, joy_a | joy_start, joy_up, joy_down, joy_left, joy_right };
     end
 end
 

@@ -21,12 +21,12 @@
 module modo (
   input wire clk,
   input wire mrst_n,
-//  input wire [7:0] zxuno_addr,
-//  input wire zxuno_regrd,
-//  input wire zxuno_regwr,
-//  input wire [7:0] din,
-//  output reg [7:0] dout,
-//  output reg oe,
+  input wire [7:0] zxuno_addr,
+  input wire zxuno_regrd,
+  input wire zxuno_regwr,
+  input wire [7:0] din,
+  output reg [7:0] dout,
+  output reg oe,
   input wire allramplus3,
   
   input wire divmmc_zxromcs,
@@ -35,8 +35,8 @@ module modo (
   input wire divmmc_sram_write_n,
   input wire [5:0] divmmc_sram_hiaddr,
   
-//  input wire trese_sram_cs,
-//  input wire [5:0] trese_sram_hiaddr,
+  input wire trese_sram_cs,
+  input wire [5:0] trese_sram_hiaddr,
 
   output reg zxromcs,
   output reg eeprom_oe_n,
@@ -45,52 +45,52 @@ module modo (
   output reg [5:0] sram_hiaddr  
   );
 
-//  parameter ADDR_MODO = 8'hDF;
+  parameter ADDR_MODO = 8'hDF;
 
-//  reg rmodo = 1'b0;
-//  reg rendiv = 1'b0;
+  reg rmodo = 1'b0;
+  reg rendiv = 1'b0;
 
-//  always @(posedge clk) begin
-//    oe = (zxuno_regrd == 1'b1 && zxuno_addr == ADDR_MODO);
-//    dout[7:6] = {rmodo,rendiv};
-//    dout[5:0] = 6'b111111;
-//  end
-//  
-//  always @(posedge clk) begin
-//    if (mrst_n == 1'b0) begin
-//      rmodo <= 1'b0;
-//      rendiv <= 1'b0;
-//    end
-//    else if (zxuno_regwr == 1'b1 && zxuno_addr == ADDR_MODO) begin
-//      rmodo <= rmodo | din[7];
-//      rendiv <= rendiv | din[6];
-//    end
-//  end
+  always @(posedge clk) begin
+    oe = (zxuno_regrd == 1'b1 && zxuno_addr == ADDR_MODO);
+    dout[7:6] = {rmodo,rendiv};
+    dout[5:0] = 6'b111111;
+  end
+  
+  always @(posedge clk) begin
+    if (mrst_n == 1'b0) begin
+      rmodo <= 1'b0;
+      rendiv <= 1'b0;
+    end
+    else if (zxuno_regwr == 1'b1 && zxuno_addr == ADDR_MODO) begin
+      rmodo <= rmodo | din[7];
+      rendiv <= rendiv | din[6];
+    end
+  end
   
   always @* begin
     if (allramplus3 == 1'b0) begin
-      //if (rmodo == 1'b0) begin
+      if (rmodo == 1'b0) begin
         zxromcs = divmmc_zxromcs;
         eeprom_oe_n = ~divmmc_eeprom_cs;
         sram_oe_n = ~divmmc_sram_cs;
         sram_write_n = divmmc_sram_write_n;
         sram_hiaddr = divmmc_sram_hiaddr;
-      //end
-      //else begin
-      //  zxromcs = 1'b1;        
-      //  if (rendiv == 1'b0 || divmmc_zxromcs == 1'b0) begin
-      //    eeprom_oe_n = 1'b1;
-      //    sram_oe_n = ~trese_sram_cs;
-      //    sram_write_n = 1'b1;
-      //    sram_hiaddr = trese_sram_hiaddr;
-      //  end
-      //  else begin
-      //    eeprom_oe_n = ~divmmc_eeprom_cs;
-      //    sram_oe_n = ~divmmc_sram_cs;
-      //    sram_write_n = divmmc_sram_write_n;
-      //    sram_hiaddr = divmmc_sram_hiaddr;
-      //  end
-      //end
+      end
+      else begin
+        zxromcs = 1'b1;        
+        if (rendiv == 1'b0 || divmmc_zxromcs == 1'b0) begin
+          eeprom_oe_n = 1'b1;
+          sram_oe_n = ~trese_sram_cs;
+          sram_write_n = 1'b1;
+          sram_hiaddr = trese_sram_hiaddr;
+        end
+        else begin
+          eeprom_oe_n = ~divmmc_eeprom_cs;
+          sram_oe_n = ~divmmc_sram_cs;
+          sram_write_n = divmmc_sram_write_n;
+          sram_hiaddr = divmmc_sram_hiaddr;
+        end
+      end
     end
     else begin
       zxromcs = 1'b0;

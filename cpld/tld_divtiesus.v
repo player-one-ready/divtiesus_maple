@@ -50,9 +50,6 @@ module tld_divtiesus (
   output wire sram_oe_n,
   output wire sram_we_n,
   output wire [5:0] sram_hiaddr,
-  input wire uart_rx,
-  output wire uart_tx,
-  output wire uart_rts,
   input wire shift_q,
   output wire shift_pl,
   output wire shift_cp,
@@ -61,8 +58,8 @@ module tld_divtiesus (
 
   wire divmmc_zxromcs, divmmc_eeprom_cs, divmmc_sram_cs, divmmc_sram_write_n;
   wire [5:0] divmmc_sram_hiaddr;
-  //wire trese_sram_cs;
-  //wire [5:0] trese_sram_hiaddr;
+  wire trese_sram_cs;
+  wire [5:0] trese_sram_hiaddr;
   wire nmi_to_cpu_n;
   wire allramplus3;
   
@@ -72,14 +69,12 @@ module tld_divtiesus (
   wire [1:0] banco_rom;
   wire inrom48k = (banco_rom[1] | notplus3) & banco_rom[0];
  
-  wire oe_uart;
   wire oe_modo;
   wire oe_divmmc;
   wire oe_joy;
-  wire [7:0] uart_dout;
   wire [7:0] divmmc_dout;
   wire [7:0] joy_dout;
-//  wire [7:0] modo_dout;
+  wire [7:0] modo_dout;
   reg [7:0] dout;
 
   localparam CLK = 24000000;
@@ -92,8 +87,7 @@ module tld_divtiesus (
   
   always @* begin
     dout = oe_divmmc               ? divmmc_dout :
-//           oe_modo                 ? modo_dout :
-           oe_uart                 ? uart_dout :
+           oe_modo                 ? modo_dout :
            oe_joy && joy_enable    ? joy_dout :
                       8'bZZ;
   end
@@ -180,19 +174,19 @@ module tld_divtiesus (
     .allramplus3(allramplus3),
     .banco_rom(banco_rom),
     // DivMMC onboard memory control
-    // .sram_cs(trese_sram_cs),
-    // .sram_hiaddr(trese_sram_hiaddr)  // up to 512KB of SRAM can be addressed
+    .sram_cs(trese_sram_cs),
+    .sram_hiaddr(trese_sram_hiaddr)  // up to 512KB of SRAM can be addressed
   );
 
   modo modo_operacion (
     .clk(clk25mhz),
     .mrst_n(mrst_n),
-  //  .zxuno_addr(zxuno_addr),
-  //  .zxuno_regrd(zxuno_regrd),
-  //  .zxuno_regwr(zxuno_regwr),
-  //  .din(d),
-  //  .dout(modo_dout),
-  //  .oe(oe_modo),
+    .zxuno_addr(zxuno_addr),
+    .zxuno_regrd(zxuno_regrd),
+    .zxuno_regwr(zxuno_regwr),
+    .din(d),
+    .dout(modo_dout),
+    .oe(oe_modo),
     .allramplus3(allramplus3),
     
     .divmmc_zxromcs(divmmc_zxromcs),
@@ -201,8 +195,8 @@ module tld_divtiesus (
     .divmmc_sram_write_n(divmmc_sram_write_n),
     .divmmc_sram_hiaddr(divmmc_sram_hiaddr),
     
-    // .trese_sram_cs(trese_sram_cs),
-    // .trese_sram_hiaddr(trese_sram_hiaddr),
+    .trese_sram_cs(trese_sram_cs),
+    .trese_sram_hiaddr(trese_sram_hiaddr),
 
     .zxromcs(zxromcs),
     .eeprom_oe_n(eeprom_oe_n),
@@ -223,21 +217,6 @@ module tld_divtiesus (
     .addr(zxuno_addr),
     .read_from_reg(zxuno_regrd),
     .write_to_reg(zxuno_regwr)
-  );
-
-  zxunouart (
-    .clk(clk25mhz),
-    .bit_clk(bit_clk[2]),
-    .bit_clk4x(bit_clk[0]),
-    .zxuno_addr(zxuno_addr),
-    .zxuno_regrd(zxuno_regrd),
-    .zxuno_regwr(zxuno_regwr),
-    .din(d),
-    .dout(uart_dout),
-    .oe (oe_uart),
-    .uart_tx(uart_tx),
-    .uart_rx(uart_rx),
-    .uart_rts(uart_rts),
   );
 
 endmodule

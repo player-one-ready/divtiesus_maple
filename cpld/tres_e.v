@@ -28,10 +28,10 @@ module tres_e (
   input wire wr_n,
   input wire [7:0] din,
   output wire allramplus3,
-  output wire [1:0] banco_rom
+  output wire [1:0] banco_rom,
   // DivMMC onboard memory control
-  // output reg sram_cs,
-  // output reg [5:0] sram_hiaddr  // up to 512KB of SRAM can be addressed
+  output reg sram_cs,
+  output reg [5:0] sram_hiaddr  // up to 512KB of SRAM can be addressed
   );
 
   wire ADDR_7FFD_PLUS2A = (!a[1] && a[15:14]==2'b01);
@@ -58,11 +58,11 @@ module tres_e (
     end
   end
 
-  // always @* begin
-  //   sram_hiaddr = {3'b111, banco_rom, a[13]};
-  //   if (mreq_n == 1'b0 && a[15:14] == 1'b0 && rd_n == 1'b0 && amstrad_allram_page_mode == 1'b0)
-  //     sram_cs = 1'b1;
-  //   else
-  //     sram_cs = 1'b0;
-  // end  
+  always @* begin
+    sram_hiaddr = {3'b111, banco_rom, a[13]};
+    if (mreq_n == 1'b0 && a[15:14] == 1'b0 && rd_n == 1'b0 && amstrad_allram_page_mode == 1'b0)
+      sram_cs = 1'b1;
+    else
+      sram_cs = 1'b0;
+  end  
 endmodule

@@ -101,9 +101,11 @@ set_location_assignment PIN_70 -to sram_hiaddr[0]
 set_location_assignment PIN_71 -to sram_oe_n
 set_location_assignment PIN_72 -to sram_we_n
 set_location_assignment PIN_43 -to wr_n
-set_location_assignment PIN_2 -to uart_rx
-set_location_assignment PIN_3 -to uart_tx
-set_location_assignment PIN_1 -to uart_rts
+# FIXME: verify that they are "input tri-stated with weak pull-up"
+# set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED WITH WEAK PULL-UP"
+#set_location_assignment PIN_2 -to uart_rx
+#set_location_assignment PIN_3 -to uart_tx
+#set_location_assignment PIN_1 -to uart_rts
 set_location_assignment PIN_15 -to shift_q
 set_location_assignment PIN_18 -to shift_cp
 set_location_assignment PIN_17 -to shift_pl
@@ -168,8 +170,7 @@ set_global_assignment -name VERILOG_FILE zxunoregs.v
 set_global_assignment -name VERILOG_FILE tres_e.v
 set_global_assignment -name VERILOG_FILE tld_divtiesus.v
 set_global_assignment -name VERILOG_FILE modo.v
-set_global_assignment -name VERILOG_FILE uart.v
-set_global_assignment -name VERILOG_FILE zxunouart.v
+set_global_assignment -name VERILOG_FILE segajoy.v
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to romoe1
 set_instance_assignment -name CURRENT_STRENGTH_NEW "MAXIMUM CURRENT" -to romoe1
 set_instance_assignment -name CURRENT_STRENGTH_NEW "MAXIMUM CURRENT" -to romoe2
