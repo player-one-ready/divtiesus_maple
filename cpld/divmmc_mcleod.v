@@ -246,9 +246,10 @@ module sd_card_control (
   reg recibir_dato;
   reg enviar_dato;
   
+  wire spi_io = (a==DIVSPI && !sd_cs0_n && !iorq_n);
   always @* begin
-    recibir_dato = (a==DIVSPI && !rd_n && !iorq_n);
-    enviar_dato  = (a==DIVSPI && !wr_n && !iorq_n);
+    recibir_dato = (!rd_n && spi_io);
+    enviar_dato  = (!wr_n && spi_io);
   end
   
   // Instanciacion del modulo SPI  
