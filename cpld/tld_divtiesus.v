@@ -225,7 +225,7 @@ module tld_divtiesus (
     .write_to_reg(zxuno_regwr)
   );
 
-  zxunouart (
+  zxunouart zxuno_uart (
     .clk(clk25mhz),
     .bit_clk(bit_clk[2]),
     .bit_clk4x(bit_clk[0]),

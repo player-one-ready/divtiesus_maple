@@ -40,7 +40,7 @@ always @(posedge clk115200 or negedge rst_n) begin
         joy_b <= 0;
         joy_c <= 0;
         joy_start <= 0;
-        d_shift <= 8'b0;
+        d_shift <= 7'b0;
         cp <= 0;
         pl <= 0;
         cnt <= 0;
@@ -95,8 +95,8 @@ always @(posedge clk115200 or negedge rst_n) begin
                         else begin
                             // This is not a Sega gamepad, assume there is
                             // only two buttons
-                            joy_a = joy_b;
-                            joy_b = joy_c;
+                            joy_a <= joy_b;
+                            joy_b <= joy_c;
                         end
                     end
                     sel <= cnt[3];

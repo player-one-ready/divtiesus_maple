@@ -45,7 +45,7 @@ module zxunouart (
     wire [7:0] rxdata;
 
     reg comenzar_trans = 1'b0;
-    reg leyendo_estado = 1'b0;
+    //UNUSED: reg leyendo_estado = 1'b0;
 
     wire data_read;
 

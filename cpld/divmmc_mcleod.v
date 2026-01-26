@@ -35,7 +35,7 @@ module divmmc_mcleod (
   // Spectrum ROM shadowing
   input wire inrom48k,
   output wire [7:0] dout,
-  output wire [7:0] oe,
+  output wire oe,
   output reg zxromcs,   // 1 to disable ZX ROM.
   // DivMMC onboard memory control
   output reg eeprom_cs,

@@ -168,6 +168,7 @@ set_global_assignment -name VERILOG_FILE zxunoregs.v
 set_global_assignment -name VERILOG_FILE tres_e.v
 set_global_assignment -name VERILOG_FILE tld_divtiesus.v
 set_global_assignment -name VERILOG_FILE modo.v
+set_global_assignment -name VERILOG_FILE segajoy.v
 set_global_assignment -name VERILOG_FILE uart.v
 set_global_assignment -name VERILOG_FILE zxunouart.v
 set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to romoe1
