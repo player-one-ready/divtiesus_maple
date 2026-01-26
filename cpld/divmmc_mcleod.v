@@ -229,17 +229,17 @@ module sd_card_control (
    DIVCS   = 8'hE7,   //
    DIVSPI  = 8'hEB;   // Puertos del DIVMMC
 
-  reg [1:0] sdpincs = 2'b11;
-  assign sd_cs0_n = sdpincs[1];
+  reg sdpincs = 1'b1;
+  assign sd_cs0_n = sdpincs;
   //assign sd_cs1_n = sdpincs[1];
   
   // Control del pin CS de la SD
   wire iorq_wr = iorq_n | wr_n;
   always @(posedge iorq_wr or negedge rst_n) begin
     if (rst_n == 1'b0)
-      sdpincs <= 2'b11;
+      sdpincs <= 1'b1;
     else if (a == DIVCS && din[1:0] != 2'b00)
-      sdpincs <= din[1:0];
+      sdpincs <= din[0];
   end
   
   // Control del modulo SPI
